@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -83,7 +84,7 @@ section{padding:55px 0}.cv-layout{grid-template-columns:1fr;gap:0}.cv-sidebar{pa
 </div>
 </div>
 <nav aria-label="Portfolio navigation">
-<a href="#experience" class="active">EXPERIENCE</a><a href="#lifestyle">LIFESTYLE</a><a href="#bio">BIO</a>
+<a href="#experience" class="active">EXPERIENCE</a><a href="#bio">BIO</a><a href="#moments">MOMENTS</a>
 </nav>
 <main>
 <section id="experience">
@@ -148,14 +149,6 @@ section{padding:55px 0}.cv-layout{grid-template-columns:1fr;gap:0}.cv-sidebar{pa
 </div></div>
 </section>
 
-<section id="lifestyle" hidden>
-<h2 class="section-title">Lifestyle</h2>
-<p class="intro">A collection of life on the water, time underway and moments behind the scenes.</p>
-<div class="gallery-grid" id="lifestyle-gallery">
-<p>Loading photographs and videos…</p>
-</div>
-</section>
-
 <section id="bio" hidden>
 <h2 class="section-title">Bio</h2>
 <div class="bio-copy">
@@ -174,6 +167,14 @@ section{padding:55px 0}.cv-layout{grid-template-columns:1fr;gap:0}.cv-sidebar{pa
 <p>For now, I'm enjoying seeing where this next chapter takes me. I'm a firm believer that there's always another challenge worth taking on, somewhere else to explore and something new to learn. I'm excited to see just how far a little curiosity, determination and an open mind can take me.</p>
 </div>
 </section>
+
+<section id="moments" hidden>
+<h2 class="section-title">Moments</h2>
+<p class="intro">A collection of life on the water, time underway and moments behind the scenes.</p>
+<div class="gallery-grid" id="moments-gallery">
+<p>Loading photographs and videos…</p>
+</div>
+</section>
 </main>
 <footer>ASH BERGH · DECKHAND</footer>
 
@@ -183,7 +184,7 @@ const sections=links.map(a=>document.querySelector(a.getAttribute('href')));
 let lifestyleFrame=null;
 
 function pauseLifestyleVideos(){
- document.querySelectorAll('#lifestyle-gallery video').forEach(video=>{
+ document.querySelectorAll('#moments-gallery video').forEach(video=>{
   video.pause();
   video.dataset.active='false';
  });
@@ -191,8 +192,8 @@ function pauseLifestyleVideos(){
 
 function updateLifestylePlayback(){
  lifestyleFrame=null;
- const section=document.getElementById('lifestyle');
- const videos=[...document.querySelectorAll('#lifestyle-gallery video')];
+ const section=document.getElementById('moments');
+ const videos=[...document.querySelectorAll('#moments-gallery video')];
 
  if(!section||section.hidden||document.hidden){
   pauseLifestyleVideos();
@@ -271,7 +272,7 @@ function showPanel(id){
  const y=target.getBoundingClientRect().top+window.scrollY-nav.offsetHeight;
  window.scrollTo({top:Math.max(0,y),behavior:'instant'});
 
- if(id!=='lifestyle')pauseLifestyleVideos();
+ if(id!=='moments')pauseLifestyleVideos();
  requestAnimationFrame(()=>requestAnimationFrame(scheduleLifestylePlayback));
 }
 
@@ -287,7 +288,7 @@ if(location.hash&&document.querySelector(location.hash)){
 }
 
 async function loadLifestyleGallery(){
- const gallery=document.getElementById('lifestyle-gallery');
+ const gallery=document.getElementById('moments-gallery');
  if(!gallery)return;
 
  try{
