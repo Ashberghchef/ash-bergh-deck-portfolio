@@ -54,10 +54,9 @@ section{padding:65px 0 95px;scroll-margin-top:76px}section[hidden]{display:none!
 .letter h4{font:400 21px "Cormorant Garamond",Georgia,serif;color:var(--gold);margin:0 0 12px}
 .letter p{margin:0 0 12px}.letter .sign{margin-top:18px;color:var(--gold)}
 .gallery-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-.placeholder{aspect-ratio:4/5;background:linear-gradient(145deg,#171a19,#0e1010);border:1px solid rgba(198,173,112,.28);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:25px;color:#aaa49a}
-.placeholder .symbol{font:300 42px "Cormorant Garamond",Georgia,serif;color:var(--gold);margin-bottom:12px}
-.placeholder strong{font-size:10px;letter-spacing:.2em;font-weight:400;color:#d9d2c5}
-.placeholder span{font-size:9px;line-height:1.7;margin-top:9px;max-width:220px}
+.gallery-item{margin:0;background:#111313;border:1px solid rgba(198,173,112,.28);overflow:hidden}
+.gallery-item img,.gallery-item video{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;background:#080909}
+.gallery-item video{object-fit:contain}
 .bio-copy{max-width:850px;color:#d0cbc1;font-size:13px;line-height:1.95}
 .bio-copy p{margin:0 0 20px}
 footer{text-align:center;padding:38px 20px 50px;border-top:1px solid #282722;color:#8e887e;font-size:9px;letter-spacing:.35em}
@@ -148,14 +147,15 @@ section{padding:55px 0}.cv-layout{grid-template-columns:1fr;gap:0}.cv-sidebar{pa
 </div></div>
 </div></div>
 </section>
+
 <section id="lifestyle" hidden>
 <h2 class="section-title">Lifestyle</h2>
-<p class="intro">A collection of life on the water, time underway and moments behind the scenes. Photos and videos will be added here.</p>
-<div class="gallery-grid">
-<div class="placeholder"><div class="symbol">＋</div><strong>PHOTOGRAPHS</strong><span>Deck life, vessels, passages and behind-the-scenes moments.</span></div>
-<div class="placeholder"><div class="symbol">▶</div><strong>VIDEOS</strong><span>Video highlights and clips will live here.</span></div>
+<p class="intro">A collection of life on the water, time underway and moments behind the scenes.</p>
+<div class="gallery-grid" id="lifestyle-gallery">
+<p>Loading photographs and videos…</p>
 </div>
 </section>
+
 <section id="bio" hidden>
 <h2 class="section-title">Bio</h2>
 <div class="bio-copy">
@@ -176,20 +176,70 @@ section{padding:55px 0}.cv-layout{grid-template-columns:1fr;gap:0}.cv-sidebar{pa
 </section>
 </main>
 <footer>ASH BERGH · DECKHAND</footer>
+
 <script>
 const links=[...document.querySelectorAll('nav a')];
 const sections=links.map(a=>document.querySelector(a.getAttribute('href')));
+
 function showPanel(id){
-sections.forEach(s=>{if(s)s.hidden=s.id!==id});
-links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+id));
-history.replaceState(null,'','#'+id);
-const target=document.getElementById(id),nav=document.querySelector('nav');
-const y=target.getBoundingClientRect().top+window.scrollY-nav.offsetHeight;
-window.scrollTo({top:Math.max(0,y),behavior:'instant'});
+ sections.forEach(s=>{if(s)s.hidden=s.id!==id});
+ links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+id));
+ history.replaceState(null,'','#'+id);
+ const target=document.getElementById(id),nav=document.querySelector('nav');
+ const y=target.getBoundingClientRect().top+window.scrollY-nav.offsetHeight;
+ window.scrollTo({top:Math.max(0,y),behavior:'instant'});
 }
-links.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();showPanel(a.getAttribute('href').slice(1))}));
-if(location.hash&&document.querySelector(location.hash)){showPanel(location.hash.slice(1))}
-else{sections.forEach(s=>{if(s)s.hidden=s.id!=='experience'})}
+
+links.forEach(a=>a.addEventListener('click',e=>{
+ e.preventDefault();
+ showPanel(a.getAttribute('href').slice(1));
+}));
+
+if(location.hash&&document.querySelector(location.hash)){
+ showPanel(location.hash.slice(1));
+}else{
+ sections.forEach(s=>{if(s)s.hidden=s.id!=='experience'});
+}
+
+async function loadLifestyleGallery(){
+ const gallery=document.getElementById('lifestyle-gallery');
+ if(!gallery)return;
+
+ try{
+  const response=await fetch('./lifestyle.json');
+  if(!response.ok)throw new Error('Gallery file not found');
+
+  const items=await response.json();
+  gallery.replaceChildren();
+
+  items.filter(item=>item.visible!==false).forEach(item=>{
+   const figure=document.createElement('figure');
+   figure.className='gallery-item';
+
+   let media;
+
+   if(item.type==='video'){
+    media=document.createElement('video');
+    media.controls=true;
+    media.playsInline=true;
+    media.preload='metadata';
+   }else{
+    media=document.createElement('img');
+    media.loading='lazy';
+    media.alt='Lifestyle photograph';
+   }
+
+   media.src=item.src;
+   figure.appendChild(media);
+   gallery.appendChild(figure);
+  });
+
+ }catch(error){
+  gallery.textContent='The gallery could not be loaded. Please refresh.';
+ }
+}
+
+loadLifestyleGallery();
 </script>
 </body>
 </html>
