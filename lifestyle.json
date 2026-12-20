@@ -1,3 +1,4 @@
+
 [
   {
     "type": "video",
@@ -9,7 +10,7 @@
     "type": "video",
     "src": "https://ashberghchef.github.io/ash-bergh-portfolio/media/images/VID-20250816-WA0042.mp4",
     "title": "Lifestyle video",
-    "visible": true
+    "visible": false
   },
   {
     "type": "image",
@@ -63,7 +64,7 @@
     "type": "video",
     "src": "https://ashberghchef.github.io/ash-bergh-portfolio/media/images/20240719_171653.mp4",
     "title": "Lifestyle video",
-    "visible": true
+    "visible": false
   },
   {
     "type": "video",
@@ -99,7 +100,7 @@
     "type": "image",
     "src": "https://ashberghchef.github.io/ash-bergh-portfolio/media/images/IMG-20260602-WA0017(1).jpg",
     "title": "Lifestyle",
-    "visible": true
+    "visible": false
   },
   {
     "type": "image",
